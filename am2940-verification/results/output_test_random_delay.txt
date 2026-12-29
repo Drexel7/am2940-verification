@@ -1,0 +1,181 @@
+=== STARTING SIMULATION ===
+
+>>> Running test: RANDOM_DELAY
+=== START AM2940 RANDOM DELAY TEST ===
+[55000] Created RANDOM_DELAY_ENV instance with ID: 0
+[55000] Created RESET_BFM instance with ID: 0
+[55000] Created GENERATOR instance with ID: 1
+[55000] Created DRIVER instance with ID: 2
+[55000] Created MONITOR instance with ID: 3
+[55000] Created SCOREBOARD instance with ID: 4
+[55000] Component: RANDOM_DELAY_ENV, ID: 0
+[55000] Component: RESET_BFM, ID: 0
+[55000] RESET_BFM: Reset BFM starting, rst_n = 1
+[55000] RESET_BFM: Reset already inactive
+[105000] RESET_BFM: Reset BFM completed - system ready
+[105000] Component: GENERATOR, ID: 1
+[105000] GENERATOR: Starting packet generation
+[105000] GENERATOR: Corner cases: DISABLED, Burst mode: DISABLED
+[105000] GEN Packet[0]: instr=READ(0b1), datain=0xa9
+[105000] GENERATOR: Putting packet 0 into channel
+[105000] Component: DRIVER, ID: 2
+[105000] DRIVER: Starting to drive packets
+[105000] DRIVER: Random delays:  ENABLED, Backpressure: DISABLED
+[105000] Component: MONITOR, ID: 3
+[105000] MONITOR: Starting to monitor transactions
+[105000] MONITOR: Random delays:  ENABLED
+[105000] Component: SCOREBOARD, ID: 4
+[105000] SCOREBOARD: Starting scoreboard
+[115000] GEN Packet[2]: instr=WRITE(0b10), datain=0x5d
+[115000] GENERATOR: Putting packet 2 into channel
+[125000] GEN Packet[3]: instr=STATUS(0b101), datain=0x93
+[125000] GENERATOR: Putting packet 3 into channel
+[135000] GEN Packet[4]: instr=NOP(0b0), datain=0xb1
+[135000] GENERATOR: Putting packet 4 into channel
+[145000] GEN Packet[5]: instr=DEBUG(0b111), datain=0x6a
+[145000] GENERATOR: Putting packet 5 into channel
+[155000] GEN Packet[6]: instr=STATUS(0b101), datain=0x5d
+[155000] GENERATOR: Putting packet 6 into channel
+[165000] GEN Packet[7]: instr=STATUS(0b101), datain=0x4a
+[165000] GENERATOR: Putting packet 7 into channel
+[175000] GEN Packet[8]: instr=RESET(0b100), datain=0x6c
+[175000] GENERATOR: Putting packet 8 into channel
+[175000] MONITOR: Detected transaction start, instr=1
+[175000] MONITOR: Random monitor delay: 3 cycles
+[185000] GEN Packet[9]: instr=WRITE(0b10), datain=0x23
+[185000] GENERATOR: Putting packet 9 into channel
+[195000] GEN Packet[10]: instr=RESET(0b100), datain=0xae
+[195000] GENERATOR: Putting packet 10 into channel
+[195000] DRV Packet[0]: instr=READ(0b1), datain=0xa9
+[195000] DRIVER: Random delay: 5 cycles
+[205000] GEN Packet[12]: instr=DEBUG(0b111), datain=0x4d
+[205000] GENERATOR: Putting packet 12 into channel
+DATA_IN_MONITOR:: time=205000 id=         1, outaddr=0x0, data=0xa9, a=0, w=0, instr_name=READ, instr = 1 (001)
+[215000] GEN Packet[13]: instr=READ(0b1), datain=0x93
+[215000] GENERATOR: Putting packet 13 into channel
+[225000] GEN Packet[14]: instr=READ(0b1), datain=0x3
+[225000] GENERATOR: Putting packet 14 into channel
+[225000] MONITOR: WARNING - No outputs sampled during active instruction
+[225000] MON Packet[1]: instr=READ(0b1), datain=0xa9
+[225000] SCOREBOARD: Comparing packets (ID: 0)
+    ERROR: Done signal mismatch! Expected: 1, Actual: 0
+    ERROR: OEDATA mismatch! Expected: 1, Actual: 0
+    FAIL: Transaction verification failed
+[225000] EXPECTED Packet[0]: instr=READ(0b1), datain=0xa9
+          address=0x0, dataout=0xa9, oedata=1, cona=0, conw=0, done=1
+[225000] ACTUAL Packet[1]: instr=READ(0b1), datain=0xa9
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+    Scoreboard summary: 1 total, 0 passed, 1 failed
+[235000] GEN Packet[15]: instr=NOP(0b0), datain=0xd5
+[235000] GENERATOR: Putting packet 15 into channel
+[245000] GEN Packet[16]: instr=WRITE(0b10), datain=0x4e
+[245000] GENERATOR: Putting packet 16 into channel
+[255000] GEN Packet[18]: instr=DEBUG(0b111), datain=0x9d
+[255000] GENERATOR: Putting packet 18 into channel
+[265000] GEN Packet[19]: instr=READ(0b1), datain=0x29
+[265000] GENERATOR: Putting packet 19 into channel
+[275000] GEN Packet[20]: instr=EXECUTE(0b11), datain=0xe6
+[275000] GENERATOR: Putting packet 20 into channel
+[285000] GEN Packet[21]: instr=DEBUG(0b111), datain=0x3b
+[285000] GENERATOR: Putting packet 21 into channel
+[295000] GEN Packet[22]: instr=STATUS(0b101), datain=0xb3
+[295000] GENERATOR: Putting packet 22 into channel
+[305000] GEN Packet[23]: instr=CONFIG(0b110), datain=0x3d
+[305000] GENERATOR: Putting packet 23 into channel
+[315000] GEN Packet[24]: instr=DEBUG(0b111), datain=0x63
+[315000] GENERATOR: Putting packet 24 into channel
+[325000] GEN Packet[25]: instr=RESET(0b100), datain=0xa2
+[325000] GENERATOR: Putting packet 25 into channel
+[325000] MONITOR: Detected transaction start, instr=10
+[325000] MONITOR: Random monitor delay: 4 cycles
+[335000] GEN Packet[26]: instr=CONFIG(0b110), datain=0xc3
+[335000] GENERATOR: Putting packet 26 into channel
+[345000] GEN Packet[27]: instr=STATUS(0b101), datain=0xbf
+[345000] GENERATOR: Putting packet 27 into channel
+[345000] RANDOM_DELAY_ENV: Generator completed, waiting for processing...
+[345000] DRV Packet[2]: instr=WRITE(0b10), datain=0x5d
+[345000] DRIVER: Random delay: 2 cycles
+[355000] GENERATOR: All packets generated (25 total)
+DATA_IN_MONITOR:: time=365000 id=        17, outaddr=0x0, data=0x5d, a=0, w=0, instr_name=WRITE, instr = 2 (010)
+[385000] MONITOR: WARNING - No outputs sampled during active instruction
+[385000] MON Packet[17]: instr=WRITE(0b10), datain=0x5d
+[385000] SCOREBOARD: Comparing packets (ID: 2)
+    ERROR: OEDATA mismatch! Expected: 1, Actual: 0
+    ERROR: CONA mismatch! Expected: 1, Actual: 0
+    ERROR: CONW mismatch! Expected: 1, Actual: 0
+    FAIL: Transaction verification failed
+[385000] EXPECTED Packet[2]: instr=WRITE(0b10), datain=0x5d
+          address=0x0, dataout=0x5d, oedata=1, cona=1, conw=1, done=0
+[385000] ACTUAL Packet[17]: instr=WRITE(0b10), datain=0x5d
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+    Scoreboard summary: 2 total, 0 passed, 2 failed
+[435000] MONITOR: Detected transaction start, instr=101
+[435000] MONITOR: Random monitor delay: 4 cycles
+[455000] DRV Packet[3]: instr=STATUS(0b101), datain=0x93
+[455000] DRIVER: Random delay: 4 cycles
+DATA_IN_MONITOR:: time=475000 id=        29, outaddr=0x0, data=0x93, a=0, w=0, instr_name=STATUS, instr = 5 (101)
+[495000] MONITOR: WARNING - No outputs sampled during active instruction
+[495000] MON Packet[29]: instr=STATUS(0b101), datain=0x93
+[495000] SCOREBOARD: Comparing packets (ID: 3)
+    ERROR: Done signal mismatch! Expected: 1, Actual: 0
+    ERROR: OEDATA mismatch! Expected: 1, Actual: 0
+    FAIL: Transaction verification failed
+[495000] EXPECTED Packet[3]: instr=STATUS(0b101), datain=0x93
+          address=0x0, dataout=0x93, oedata=1, cona=0, conw=0, done=1
+[495000] ACTUAL Packet[29]: instr=STATUS(0b101), datain=0x93
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+    Scoreboard summary: 3 total, 0 passed, 3 failed
+[545000] DRV Packet[4]: instr=NOP(0b0), datain=0xb1
+[545000] DRIVER: Random delay: 2 cycles
+[645000] MONITOR: Detected transaction start, instr=111
+[645000] MONITOR: Random monitor delay: 5 cycles
+[665000] DRV Packet[5]: instr=DEBUG(0b111), datain=0x6a
+[665000] DRIVER: Random delay: 3 cycles
+DATA_IN_MONITOR:: time=695000 id=        31, outaddr=0x0, data=0x6a, a=0, w=0, instr_name=DEBUG, instr = 7 (111)
+[715000] MONITOR: WARNING - No outputs sampled during active instruction
+[715000] MON Packet[31]: instr=DEBUG(0b111), datain=0x6a
+[715000] SCOREBOARD: Comparing packets (ID: 4)
+    ERROR: Instruction mismatch! Expected: 0, Actual: 111
+    ERROR: Data input mismatch! Expected: 0xb1, Actual: 0x6a
+    FAIL: Transaction verification failed
+[715000] EXPECTED Packet[4]: instr=NOP(0b0), datain=0xb1
+          address=0x0, dataout=0xb1, oedata=0, cona=0, conw=0, done=0
+[715000] ACTUAL Packet[31]: instr=DEBUG(0b111), datain=0x6a
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+    Scoreboard summary: 4 total, 0 passed, 4 failed
+[775000] MONITOR: Detected transaction start, instr=101
+[775000] MONITOR: Random monitor delay: 3 cycles
+[795000] DRV Packet[6]: instr=STATUS(0b101), datain=0x5d
+[795000] DRIVER: Random delay: 4 cycles
+DATA_IN_MONITOR:: time=805000 id=        34, outaddr=0x0, data=0x5d, a=0, w=0, instr_name=STATUS, instr = 5 (101)
+[825000] MONITOR: WARNING - No outputs sampled during active instruction
+[825000] MON Packet[34]: instr=STATUS(0b101), datain=0x5d
+[825000] SCOREBOARD: Comparing packets (ID: 5)
+    ERROR: Instruction mismatch! Expected: 111, Actual: 101
+    ERROR: Data input mismatch! Expected: 0x6a, Actual: 0x5d
+    ERROR: Done signal mismatch! Expected: 1, Actual: 0
+    ERROR: CONA mismatch! Expected: 1, Actual: 0
+    ERROR: CONW mismatch! Expected: 1, Actual: 0
+    FAIL: Transaction verification failed
+[825000] EXPECTED Packet[5]: instr=DEBUG(0b111), datain=0x6a
+          address=0x0, dataout=0x6a, oedata=0, cona=1, conw=1, done=1
+[825000] ACTUAL Packet[34]: instr=STATUS(0b101), datain=0x5d
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+    Scoreboard summary: 5 total, 0 passed, 5 failed
+[905000] MONITOR: Detected transaction start, instr=101
+[905000] MONITOR: Random monitor delay: 5 cycles
+[925000] DRV Packet[7]: instr=STATUS(0b101), datain=0x4a
+[925000] DRIVER: Random delay: 6 cycles
+DATA_IN_MONITOR:: time=955000 id=        36, outaddr=0x0, data=0x4a, a=0, w=0, instr_name=STATUS, instr = 5 (101)
+[975000] MONITOR: WARNING - No outputs sampled during active instruction
+[975000] MON Packet[36]: instr=STATUS(0b101), datain=0x4a
+[975000] SCOREBOARD: Comparing packets (ID: 6)
+    ERROR: Data input mismatch! Expected: 0x5d, Actual: 0x4a
+    ERROR: Done signal mismatch! Expected: 1, Actual: 0
+    ERROR: OEDATA mismatch! Expected: 1, Actual: 0
+    FAIL: Transaction verification failed
+[975000] EXPECTED Packet[6]: instr=STATUS(0b101), datain=0x5d
+          address=0x0, dataout=0x5d, oedata=1, cona=0, conw=0, done=1
+[975000] ACTUAL Packet[36]: instr=STATUS(0b101), datain=0x4a
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+    Scoreboard summary: 6 total, 0 passed, 6 failed

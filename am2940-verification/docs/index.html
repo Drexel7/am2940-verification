@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Am2940 chip simulator</title>
+<meta name="claude:search" content="Interactive simulator of the Am2940, an 8-bit DMA address generator. Choose an instruction, set the data input and clock the chip to watch its registers, counters and done signal change on a purple circuit board diagram, with a memory map and timing trace. Also: DMA visualizer, datapath animation, Verilog project demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Purple circuit board, gold traces, white silkscreen. One palette in both themes. */
+:root{color-scheme:dark;--bg:#2c1548;--deep:#1e0d33;--part:#43246b;--line:#8b69b5;--ink:#fbf7ff;--soft:#d3c2e8;--gold:#f6c453;--hot:#ff6f61}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px;margin-bottom:12px}
+p{max-width:68ch;margin:8px 0}.wrap{max-width:1240px;margin:auto;padding:24px max(16px,3vw)}
+.mono{font-family:"IBM Plex Mono",monospace}.scroll{overflow-x:auto}.soft{color:var(--soft)}
+button,input{font:600 16px "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--part);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true],button.go{background:var(--gold);color:#241038;border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#board svg{display:block;width:100%;min-width:660px;height:auto}
+#say{min-height:3.1em;margin:4px 0 12px;font-size:17px}
+.box{fill:var(--part);stroke:var(--line);stroke-width:2}.on .box{stroke:var(--gold);stroke-width:4}
+.wire{fill:none;stroke:var(--line);stroke-width:3}.wire.on{stroke:var(--gold);stroke-width:5}
+text{fill:var(--ink);font:600 15px "IBM Plex Sans",sans-serif}.v{font:600 30px "IBM Plex Mono",monospace}.on .v{fill:var(--gold)}
+text.s{font-size:13px;font-weight:400;fill:var(--soft)}
+#done.on .box{fill:var(--hot);stroke:var(--hot)}#done.on text{fill:#24060a}
+</style>
+<div class="wrap">
+<h1>Am2940 chip simulator</h1>
+<p class="soft">An 8-bit DMA address generator. Play an example, or set the pins yourself and press Clock.</p>
+<div class="row" id="presets" role="group" aria-label="Examples"></div>
+<p id="say" aria-live="polite"></p>
+<div class="scroll" id="board"><svg viewBox="0 0 960 400" role="img" aria-label="Datapath of the Am2940">
+<path class="wire" id="wData" d="M130 200H165M165 65V335M165 65H200M165 200H200M165 335H200"/>
+<path class="wire" id="wA1" d="M360 65H400"/><path class="wire" id="wA0" d="M165 120H380V82H400"/>
+<path class="wire" id="wW1" d="M360 200H400"/><path class="wire" id="wW0" d="M165 255H380V217H400"/>
+<path class="wire" id="wA2" d="M470 65H510"/><path class="wire" id="wW2" d="M470 200H510"/>
+<path class="wire" id="oA" d="M690 65H790"/><path class="wire" id="oW" d="M690 200H740"/><path class="wire" id="oC" d="M360 335H740"/>
+<path class="wire" id="dA" d="M740 65V200"/><path class="wire" id="dC" d="M740 200V335"/><path class="wire" id="oD" d="M740 200H790"/>
+<g id="pins"><rect class="box" x="10" y="150" width="120" height="100" rx="6"/><text x="22" y="174">datain</text><text class="v" x="22" y="212" id="vD"></text><text class="s" x="22" y="238" id="vI"></text></g>
+<g id="ar"><rect class="box" x="200" y="20" width="160" height="90" rx="6"/><text x="214" y="44">Address register</text><text class="v" x="214" y="88" id="vAR"></text></g>
+<g id="wr"><rect class="box" x="200" y="155" width="160" height="90" rx="6"/><text x="214" y="179">Word register</text><text class="v" x="214" y="223" id="vWR"></text></g>
+<g id="cr"><rect class="box" x="200" y="290" width="160" height="90" rx="6"/><text x="214" y="314">Control register</text><text class="v" x="214" y="358" id="vCR"></text></g>
+<g id="ma"><path class="box" d="M400 30L470 50V100L400 120Z"/><text x="414" y="80">mux</text></g>
+<g id="mw"><path class="box" d="M400 165L470 185V235L400 255Z"/><text x="414" y="215">mux</text></g>
+<g id="ac"><rect class="box" x="510" y="20" width="180" height="90" rx="6"/><text x="524" y="44">Address counter</text><text class="v" x="524" y="88" id="vAC"></text><text class="s" x="600" y="86" id="hA"></text></g>
+<g id="wc"><rect class="box" x="510" y="155" width="180" height="90" rx="6"/><text x="524" y="179">Word counter</text><text class="v" x="524" y="223" id="vWC"></text><text class="s" x="600" y="221" id="hW"></text></g>
+<g id="oa"><rect class="box" x="790" y="20" width="160" height="90" rx="6"/><text x="804" y="44">address</text><text class="v" x="804" y="88" id="vA"></text></g>
+<g id="od"><rect class="box" x="790" y="155" width="160" height="90" rx="6"/><text x="804" y="179">dataout</text><text class="v" x="804" y="223" id="vO"></text><text class="s" x="862" y="221" id="vE"></text></g>
+<g id="done"><rect class="box" x="790" y="290" width="160" height="90" rx="6"/><text x="804" y="314">done</text><text class="v" x="804" y="358" id="vN"></text></g>
+<text class="s" x="400" y="322" id="vM"></text><text class="s" x="510" y="272" id="vC"></text>
+</svg></div>
+</div>
+<style>
+#deck{background:var(--deep)}#deck .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+#ins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#ins button{text-align:left;line-height:1.25;font-size:14px}#ins b{display:block;font-family:"IBM Plex Mono",monospace;font-size:16px}
+#din{width:84px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase}label{font-weight:600}.row+.row{margin-top:12px}
+@media(max-width:760px){#deck .wrap{grid-template-columns:minmax(0,1fr)}#ins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="deck"><div class="wrap">
+<div><h2>Instruction</h2><div id="ins" role="group" aria-label="Instruction"></div></div>
+<div><h2>Pins and clock</h2>
+<div class="row"><label for="din">datain (hex)</label><input id="din" maxlength="2" autocomplete="off" spellcheck="false"></div>
+<div class="row"><button id="ca">cina</button><button id="cw">cinw</button><span class="soft">1 pauses that counter</span></div>
+<div class="row"><button id="ck" class="go">Clock</button><button id="stop">Stop</button><button id="un">Undo</button><button id="rs">Reset</button></div>
+</div></div></section>
+<style>
+#mem{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px}#mem i{aspect-ratio:1;background:var(--part);border-radius:2px}#mem .m{background:var(--gold)}#mem .c{outline:3px solid var(--hot);outline-offset:0}
+#trace{border-collapse:separate;border-spacing:3px 6px}#trace th{text-align:left;padding-right:12px;font-weight:600}#trace td{min-width:46px;text-align:center;background:var(--part);padding:5px 6px;font:500 15px "IBM Plex Mono",monospace}#trace td.h{background:var(--hot);color:#24060a}
+@media(max-width:600px){#mem{grid-template-columns:repeat(16,minmax(0,1fr))}}
+</style>
+<div class="wrap"><h2>Memory map</h2>
+<p class="soft">All 256 addresses, starting at 00. Gold cells have been transferred; the outlined cell is on the address bus. <b id="moved"></b></p><div id="mem"></div></div>
+<div class="wrap"><h2>Last clocks</h2><p class="soft">Values just after each clock edge.</p><div class="scroll"><table id="trace"></table></div>
+<p class="soft">The logic follows the project's Verilog. Here every register starts at 0. The real design has no reset, so its registers are unknown until loaded.</p></div>
+<script id="engine">
+// Port of hdl/am2940.v and hdl/lib_modules.v
+const NAMES='plar plwr sela selw plcr seld1 seld0 plac ena inca deca resw plwc enw incw decw oedata'.split(' ');
+function decode(i,cr){
+  const m=cr&3,d=cr>>2&1;let b;
+  if(i===0)b='00001000000000000';if(i===1)b='00000100000000001';if(i===2)b='00000010000000001';if(i===3)b='00000000000000001';
+  if(i===4&&m!==1)b='00110001000010000';if(i===4&&m===1)b='00100001000100000';
+  if(i===5)b='10000001000000000';if(i===6)b=m===1?'01000000000100000':'01000000000010000';
+  if(i===7)b='00000000'+(d?'101':'110')+'00'+(m===0?'101':m===2?'000':'110')+'0';
+  return Object.fromEntries(NAMES.map((n,k)=>[n,+b[k]]));
+}
+const fresh=()=>({ar:0,wr:0,cr:0,ac:0,wc:0,i:0,d:0,ca:0,cw:0,x:decode(0,0)});
+function settle(s){s.x=decode(s.i,s.cr);return s}
+function outs(s){const x=s.x,m=s.cr&3,c=(v,e,u,d,ci)=>+!((v===255&&e&&u&&!ci)||(v===0&&e&&d&&!ci));
+  const done=m===0?(s.cw?s.wc===0:s.wc===1):m===1?(s.cw?s.wc===s.wr:s.wc+1===s.wr):m===2?s.wc===s.ac:false;
+  return{address:s.ac,dataout:x.seld1?0xf8|s.cr:x.seld0?s.wc:s.ac,oedata:x.oedata,cona:c(s.ac,x.ena,x.inca,x.deca,s.ca),conw:c(s.wc,x.enw,x.incw,x.decw,s.cw),done:+done}}
+function clock(s){const x=s.x,n={...s},cnt=(v,pl,e,u,d,ci,inp)=>pl?inp:e&&!ci&&u?v+1&255:e&&!ci&&d?v-1&255:v;
+  if(x.plar)n.ar=s.d;if(x.plwr)n.wr=s.d;if(x.plcr)n.cr=s.d&7;
+  n.ac=cnt(s.ac,x.plac,x.ena,x.inca,x.deca,s.ca,x.sela?s.ar:s.d);
+  n.wc=x.resw?0:cnt(s.wc,x.plwc,x.enw,x.incw,x.decw,s.cw,x.selw?s.wr:s.d);
+  return settle(n)}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),hx=v=>v.toString(16).toUpperCase().padStart(2,'0');
+const INS=[['Write control','Bits 1:0 of datain set the done mode; bit 2 sets the address direction.'],['Read control','The control register goes to dataout. The unused upper bits read as 1.'],['Read words','The word counter goes to dataout.'],['Read address','The address counter goes to dataout.'],['Reinitialize','The counters go back to their start values.'],['Load address','datain goes into the address register and the address counter.'],['Load words','datain goes into the word register, and the word counter gets its start value.'],['Count','The address counter moves by one. The word counter follows the control mode.']];
+const MODE=['mode 0: count words down','mode 1: count words up, compare','mode 2: compare with end address','mode 3: count up to carry out'];
+const rep=(n,q)=>Array(n).fill(q),PRE=[
+ ['Count down',[[0,0],[5,0x40],[6,6],...rep(6,[7,0])],'Six words from address 40. done rises on the last word.'],
+ ['Count up',[[0,1],[5,0x60],[6,6],...rep(6,[7,0])],'The word counter starts at 0 and climbs until it reaches the word register.'],
+ ['End address',[[0,2],[5,0x80],[6,0x85],...rep(6,[7,0])],'The word counter holds the last address, 85. done rises when the address gets there.'],
+ ['Carry out',[[0,3],[5,0xA0],[6,0xFA],...rep(6,[7,0])],'done stays low here. conw drops to 0 on the last word instead.'],
+ ['Backwards',[[0,4],[5,0xC8],[6,6],...rep(6,[7,0])],'Same as counting down words, but the address moves backwards from C8.'],
+ ['Repeat',[[0,5],[5,0x28],[6,4],...rep(4,[7,0]),[4,0],...rep(4,[7,0])],'Four words backwards from 28, then Reinitialize and the same four again.']];
+let s=fresh(),log=[],hit=[],past=[],timer=0,note='';
+const lit=(i,b)=>$(i).classList.toggle('on',!!b);
+$('ins').innerHTML=INS.map((n,k)=>`<button data-k="${k}"><b>${k.toString(2).padStart(3,'0')}</b>${n[0]}</button>`).join('');
+$('presets').innerHTML=PRE.map((p,k)=>`<button data-k="${k}">${p[0]}</button>`).join('');
+$('mem').innerHTML=Array.from({length:256},(_,k)=>`<i title="${hx(k)}"></i>`).join('');
+function draw(){const x=s.x,o=outs(s),T={vD:hx(s.d),vI:s.i.toString(2).padStart(3,'0')+' '+INS[s.i][0],vAR:hx(s.ar),vWR:hx(s.wr),vCR:s.cr.toString(2).padStart(3,'0'),vAC:hx(s.ac),vWC:hx(s.wc),vA:hx(o.address),vO:hx(o.dataout),vE:o.oedata?'enabled':'not enabled',vN:o.done,vM:MODE[s.cr&3]+(s.cr&4?', address down':', address up'),vC:`cona ${o.cona}   conw ${o.conw}`,hA:x.plac?'load':x.ena&&!s.ca?(x.inca?'+1 next':'-1 next'):'hold',hW:x.resw?'clear':x.plwc?'load':x.enw&&!s.cw?(x.incw?'+1 next':'-1 next'):'hold'};
+ for(const k in T)$(k).textContent=T[k];
+ const inp=x.plar||x.plwr||x.plcr;lit('wData',inp);lit('pins',inp);lit('ar',x.plar);lit('wr',x.plwr);lit('cr',x.plcr);
+ const la=x.plac,lw=x.plwc&&!x.resw;lit('ma',la);lit('mw',lw);lit('wA1',la&&x.sela);lit('wA0',la&&!x.sela);lit('wW1',lw&&x.selw);lit('wW0',lw&&!x.selw);lit('wA2',la);lit('wW2',lw);
+ lit('ac',la||x.ena);lit('wc',lw||x.resw||x.enw);lit('oA',x.ena);lit('oa',x.ena);
+ const r=x.oedata;lit('od',r);lit('oD',r);lit('oC',r&&x.seld1);lit('dC',r&&x.seld1);lit('oW',r&&x.seld0);lit('dA',r&&!x.seld1&&!x.seld0);lit('done',o.done);
+ $('say').textContent=(note?note+' ':'')+INS[s.i][0]+': '+INS[s.i][1];
+ for(const b of $('ins').children)b.setAttribute('aria-pressed',+b.dataset.k===s.i);
+ if(document.activeElement!==$('din'))$('din').value=hx(s.d);
+ for(const [i,k] of [['ca','ca'],['cw','cw']]){$(i).textContent=(k==='ca'?'cina ':'cinw ')+s[k];$(i).setAttribute('aria-pressed',!!s[k])}
+ [...$('mem').children].forEach((c,k)=>c.className=(hit.includes(k)?'m ':'')+(k===s.ac?'c':''));
+ $('moved').textContent=hit.length+(hit.length===1?' word':' words')+' transferred.';
+ const L=log.slice(-14),R=(n,f)=>`<tr><th scope="row">${n}</th>${L.map(f).join('')}</tr>`;
+ $('trace').innerHTML=L.length?R('instr',l=>`<td>${l.i.toString(2).padStart(3,'0')}</td>`)+R('address',l=>`<td>${hx(l.ac)}</td>`)+R('words',l=>`<td>${hx(l.wc)}</td>`)+R('done',l=>`<td class="${l.n?'h':''}">${l.n}</td>`):'<tr><td>No clocks yet</td></tr>';
+ $('un').disabled=!past.length}
+function pin(o){Object.assign(s,o);settle(s);draw()}
+function tick(){past.push({s:{...s},log,hit,note});if(past.length>300)past.shift();const x=s.x;if(x.plac)hit=[];else if(x.ena&&!s.ca)hit=[...hit,s.ac];s=clock({...s});log=[...log,{i:s.i,ac:s.ac,wc:s.wc,n:outs(s).done}].slice(-60);draw()}
+function halt(){clearTimeout(timer);timer=0}
+function play(k){halt();s=fresh();log=[];hit=[];past=[];note=PRE[k][2];const q=[...PRE[k][1]];
+ const go=()=>{const t=q.shift();if(!t)return halt();pin({i:t[0],d:t[1]});timer=setTimeout(()=>{tick();timer=setTimeout(go,350)},550)};go()}
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b)play(+b.dataset.k)};
+const mine=f=>(...a)=>{halt();note='';f(...a)};
+$('ins').onclick=e=>{const b=e.target.closest('button');if(b)mine(()=>pin({i:+b.dataset.k}))()};
+$('din').oninput=e=>{const v=e.target.value.replace(/[^0-9a-f]/gi,'');e.target.value=v;mine(()=>pin({d:parseInt(v||'0',16)}))()};
+$('din').onblur=draw;
+$('ca').onclick=mine(()=>pin({ca:1-s.ca}));$('cw').onclick=mine(()=>pin({cw:1-s.cw}));
+$('ck').onclick=mine(tick);$('stop').onclick=halt;
+$('un').onclick=()=>{halt();const p=past.pop();if(p)({s,log,hit,note}=p);draw()};
+$('rs').onclick=mine(()=>{s=fresh();log=[];hit=[];past=[];draw()});
+// Open part-way through the first example
+const boot=d=>{if(d&&d.s)({s,log,hit,note}=d);else{for(const t of PRE[0][1].slice(0,6)){Object.assign(s,{i:t[0],d:t[1]});settle(s);tick()}note=PRE[0][2]}draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({s,log,hit,note}));h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>

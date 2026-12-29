@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="top_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="\$unit_am2940_include_sv_3002527989 " />
+            <top_module name="glbl" />
+            <top_module name="std" />
+            <top_module name="top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,000.001 ns"></ZoomEndTime>
+      <Cursor1Time time="1,000.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="208"></NameColumnWidth>
+      <ValueColumnWidth column_width="89"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="15" />
+   <wvobject fp_name="/top/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/rst_n" type="logic">
+      <obj_property name="ElementShortName">rst_n</obj_property>
+      <obj_property name="ObjectShortName">rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/vif" type="logic">
+      <obj_property name="ElementShortName">vif</obj_property>
+      <obj_property name="ObjectShortName">vif</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/instr" type="array">
+      <obj_property name="ElementShortName">instr[2:0]</obj_property>
+      <obj_property name="ObjectShortName">instr[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/address" type="array">
+      <obj_property name="ElementShortName">address[7:0]</obj_property>
+      <obj_property name="ObjectShortName">address[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/datain" type="array">
+      <obj_property name="ElementShortName">datain[7:0]</obj_property>
+      <obj_property name="ObjectShortName">datain[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/dataout" type="array">
+      <obj_property name="ElementShortName">dataout[7:0]</obj_property>
+      <obj_property name="ObjectShortName">dataout[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/dowc" type="array">
+      <obj_property name="ElementShortName">dowc[7:0]</obj_property>
+      <obj_property name="ObjectShortName">dowc[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/docr" type="array">
+      <obj_property name="ElementShortName">docr[2:0]</obj_property>
+      <obj_property name="ObjectShortName">docr[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/cina" type="logic">
+      <obj_property name="ElementShortName">cina</obj_property>
+      <obj_property name="ObjectShortName">cina</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/cinw" type="logic">
+      <obj_property name="ElementShortName">cinw</obj_property>
+      <obj_property name="ObjectShortName">cinw</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/cona" type="logic">
+      <obj_property name="ElementShortName">cona</obj_property>
+      <obj_property name="ObjectShortName">cona</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/conw" type="logic">
+      <obj_property name="ElementShortName">conw</obj_property>
+      <obj_property name="ObjectShortName">conw</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/plcr" type="logic">
+      <obj_property name="ElementShortName">plcr</obj_property>
+      <obj_property name="ObjectShortName">plcr</obj_property>
+   </wvobject>
+</wave_config>

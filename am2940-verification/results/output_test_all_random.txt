@@ -1,0 +1,209 @@
+=== STARTING SIMULATION ===
+
+>>> Running test: ALL_RANDOM
+=== START AM2940 ALL RANDOM TEST ===
+[55000] Created ALL_RANDOM_ENV instance with ID: 0
+[55000] Created RESET_BFM instance with ID: 0
+[55000] Created GENERATOR instance with ID: 1
+[55000] Created DRIVER instance with ID: 2
+[55000] Created MONITOR instance with ID: 3
+[55000] Created SCOREBOARD instance with ID: 4
+Test configuration:
+  - Backpressure probability: 38%
+  - Corner case probability: 19%
+  - Burst mode probability: 12%
+[55000] Component: ALL_RANDOM_ENV, ID: 0
+[55000] Component: RESET_BFM, ID: 0
+[55000] RESET_BFM: Reset BFM starting, rst_n = 1
+[55000] RESET_BFM: Reset already inactive
+[105000] RESET_BFM: Reset BFM completed - system ready
+[105000] Component: GENERATOR, ID: 1
+[105000] GENERATOR: Starting packet generation
+[105000] GENERATOR: Corner cases:  ENABLED, Burst mode:  ENABLED
+[105000] GEN Packet[0]: instr=READ(0b1), datain=0xd3
+[105000] GENERATOR: Putting packet 0 into channel
+[105000] Component: DRIVER, ID: 2
+[105000] DRIVER: Starting to drive packets
+[105000] DRIVER: Random delays:  ENABLED, Backpressure:  ENABLED
+[105000] DRIVER: Applying backpressure for 5 cycles
+[105000] Component: MONITOR, ID: 3
+[105000] MONITOR: Starting to monitor transactions
+[105000] MONITOR: Random delays:  ENABLED
+[105000] Component: SCOREBOARD, ID: 4
+[105000] SCOREBOARD: Starting scoreboard
+[115000] GEN Packet[2]: instr=STATUS(0b101), datain=0x93
+[115000] GENERATOR: Putting packet 2 into channel
+[125000] GENERATOR: Generated corner case - all zeros
+[125000] GEN Packet[3]: instr=NOP(0b0), datain=0x0
+[125000] GENERATOR: Putting packet 3 into channel
+[135000] GEN Packet[4]: instr=RESET(0b100), datain=0xae
+[135000] GENERATOR: Putting packet 4 into channel
+[145000] GENERATOR: Generated corner case - all ones data
+[145000] GEN Packet[5]: instr=READ(0b1), datain=0xff
+[145000] GENERATOR: Putting packet 5 into channel
+[155000] GENERATOR: Generated corner case - all zeros
+[155000] GEN Packet[6]: instr=NOP(0b0), datain=0x0
+[155000] GENERATOR: Putting packet 6 into channel
+[165000] GENERATOR: Generated corner case - all ones data
+[165000] GEN Packet[7]: instr=WRITE(0b10), datain=0xff
+[165000] GENERATOR: Putting packet 7 into channel
+[175000] GEN Packet[8]: instr=READ(0b1), datain=0xb0
+[175000] GENERATOR: Putting packet 8 into channel
+[175000] MONITOR: Detected transaction start, instr=1
+DATA_IN_MONITOR:: time=175000 id=         1, outaddr=0x0, data=0xd3, a=0, w=0, instr_name=READ, instr = 1 (001)
+[185000] GEN Packet[9]: instr=EXECUTE(0b11), datain=0x99
+[185000] GENERATOR: Putting packet 9 into channel
+OUT_MONITOR     : time=185000 id=         1, outaddr=0x0, data=0xf8, a=1, w=1, instr_name=READ, instr = 1 (001)
+[195000] GENERATOR: Generated corner case - all zeros
+[195000] GEN Packet[10]: instr=NOP(0b0), datain=0x0
+[195000] GENERATOR: Putting packet 10 into channel
+[195000] MON Packet[1]: instr=READ(0b1), datain=0xd3
+[195000] DRV Packet[0]: instr=READ(0b1), datain=0xd3
+[195000] DRIVER: Random delay: 8 cycles
+[195000] SCOREBOARD: Comparing packets (ID: 0)
+    ERROR: Done signal mismatch! Expected: 1, Actual: 0
+    ERROR: CONA mismatch! Expected: 0, Actual: 1
+    ERROR: CONW mismatch! Expected: 0, Actual: 1
+    FAIL: Transaction verification failed
+[195000] EXPECTED Packet[0]: instr=READ(0b1), datain=0xd3
+          address=0x0, dataout=0xd3, oedata=1, cona=0, conw=0, done=1
+[195000] ACTUAL Packet[1]: instr=READ(0b1), datain=0xd3
+          address=0x0, dataout=0xf8, oedata=1, cona=1, conw=1, done=0
+    Scoreboard summary: 1 total, 0 passed, 1 failed
+[205000] GEN Packet[12]: instr=NOP(0b0), datain=0xff
+[205000] GENERATOR: Putting packet 12 into channel
+[215000] GEN Packet[13]: instr=NOP(0b0), datain=0x1c
+[215000] GENERATOR: Putting packet 13 into channel
+[225000] GEN Packet[15]: instr=WRITE(0b10), datain=0x0
+[225000] GENERATOR: Putting packet 15 into channel
+[235000] GEN Packet[16]: instr=NOP(0b0), datain=0x8b
+[235000] GENERATOR: Putting packet 16 into channel
+[245000] GEN Packet[17]: instr=CONFIG(0b110), datain=0xb8
+[245000] GENERATOR: Putting packet 17 into channel
+[255000] GENERATOR: Generated corner case - all zeros
+[255000] GEN Packet[18]: instr=NOP(0b0), datain=0x0
+[255000] GENERATOR: Putting packet 18 into channel
+[265000] GEN Packet[19]: instr=CONFIG(0b110), datain=0xeb
+[265000] GENERATOR: Putting packet 19 into channel
+[275000] GEN Packet[20]: instr=WRITE(0b10), datain=0xd1
+[275000] GENERATOR: Putting packet 20 into channel
+[275000] DRIVER: Applying backpressure for 9 cycles
+[285000] GEN Packet[21]: instr=STATUS(0b101), datain=0x26
+[285000] GENERATOR: Putting packet 21 into channel
+[295000] GEN Packet[22]: instr=EXECUTE(0b11), datain=0xea
+[295000] GENERATOR: Putting packet 22 into channel
+[305000] GENERATOR: Generating burst of 2 packets
+[305000] GEN_BURST Packet[23]: instr=CONFIG(0b110), datain=0x2f
+[307000] GEN_BURST Packet[24]: instr=WRITE(0b10), datain=0xfa
+[309000] GEN Packet[25]: instr=DEBUG(0b111), datain=0x99
+[309000] GENERATOR: Putting packet 25 into channel
+[319000] GENERATOR: Generating burst of 5 packets
+[319000] GEN_BURST Packet[26]: instr=RESET(0b100), datain=0x99
+[321000] GEN_BURST Packet[27]: instr=READ(0b1), datain=0xc3
+[323000] GEN_BURST Packet[28]: instr=CONFIG(0b110), datain=0x47
+[325000] GEN_BURST Packet[29]: instr=DEBUG(0b111), datain=0xfd
+[327000] GEN_BURST Packet[30]: instr=RESET(0b100), datain=0x3f
+[329000] GEN Packet[31]: instr=EXECUTE(0b11), datain=0xaf
+[329000] GENERATOR: Putting packet 31 into channel
+[339000] GEN Packet[32]: instr=DEBUG(0b111), datain=0x3
+[339000] GENERATOR: Putting packet 32 into channel
+[349000] GEN Packet[33]: instr=DEBUG(0b111), datain=0xd5
+[349000] GENERATOR: Putting packet 33 into channel
+[359000] GEN Packet[34]: instr=NOP(0b0), datain=0x73
+[359000] GENERATOR: Putting packet 34 into channel
+[369000] GEN Packet[35]: instr=DEBUG(0b111), datain=0x7e
+[369000] GENERATOR: Putting packet 35 into channel
+[379000] GEN Packet[36]: instr=CONFIG(0b110), datain=0xa3
+[379000] GENERATOR: Putting packet 36 into channel
+[389000] GENERATOR: Generated corner case - all zeros
+[389000] GEN Packet[37]: instr=NOP(0b0), datain=0x0
+[389000] GENERATOR: Putting packet 37 into channel
+[399000] GEN Packet[38]: instr=EXECUTE(0b11), datain=0x7a
+[399000] GENERATOR: Putting packet 38 into channel
+[409000] GENERATOR: Generating burst of 2 packets
+[409000] GEN_BURST Packet[39]: instr=EXECUTE(0b11), datain=0x67
+[411000] GEN_BURST Packet[40]: instr=EXECUTE(0b11), datain=0x5e
+[413000] GENERATOR: Generating burst of 4 packets
+[413000] GEN_BURST Packet[41]: instr=DEBUG(0b111), datain=0x8e
+[415000] GEN_BURST Packet[42]: instr=READ(0b1), datain=0x9a
+[417000] GEN_BURST Packet[43]: instr=EXECUTE(0b11), datain=0x46
+[419000] GEN_BURST Packet[44]: instr=DEBUG(0b111), datain=0x45
+[421000] GEN Packet[45]: instr=RESET(0b100), datain=0xce
+[421000] GENERATOR: Putting packet 45 into channel
+[425000] MONITOR: Detected transaction start, instr=101
+[425000] MONITOR: Random monitor delay: 1 cycles
+[431000] GEN Packet[46]: instr=EXECUTE(0b11), datain=0x1b
+[431000] GENERATOR: Putting packet 46 into channel
+DATA_IN_MONITOR:: time=435000 id=        14, outaddr=0x0, data=0x93, a=0, w=0, instr_name=STATUS, instr = 5 (101)
+[441000] GENERATOR: Generating burst of 5 packets
+[441000] GEN_BURST Packet[47]: instr=RESET(0b100), datain=0x49
+[443000] GEN_BURST Packet[48]: instr=WRITE(0b10), datain=0x27
+[445000] GEN_BURST Packet[49]: instr=DEBUG(0b111), datain=0xbe
+[445000] DRV Packet[2]: instr=STATUS(0b101), datain=0x93
+[445000] DRIVER: Random delay: 3 cycles
+[447000] GEN_BURST Packet[51]: instr=EXECUTE(0b11), datain=0x37
+[449000] GEN_BURST Packet[52]: instr=DEBUG(0b111), datain=0xca
+[451000] GEN Packet[53]: instr=WRITE(0b10), datain=0xd2
+[451000] GENERATOR: Putting packet 53 into channel
+[451000] ALL_RANDOM_ENV: Generator completed, waiting for processing...
+[455000] MONITOR: WARNING - No outputs sampled during active instruction
+[455000] MON Packet[14]: instr=STATUS(0b101), datain=0x93
+[455000] SCOREBOARD: Comparing packets (ID: 2)
+    ERROR: Done signal mismatch! Expected: 1, Actual: 0
+    ERROR: OEDATA mismatch! Expected: 1, Actual: 0
+    FAIL: Transaction verification failed
+[455000] EXPECTED Packet[2]: instr=STATUS(0b101), datain=0x93
+          address=0x0, dataout=0x93, oedata=1, cona=0, conw=0, done=1
+[455000] ACTUAL Packet[14]: instr=STATUS(0b101), datain=0x93
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+    Scoreboard summary: 2 total, 0 passed, 2 failed
+[461000] GEN Packet[54]: instr=CONFIG(0b110), datain=0x38
+[461000] GENERATOR: Putting packet 54 into channel
+[471000] GEN Packet[56]: instr=NOP(0b0), datain=0xe8
+[471000] GENERATOR: Putting packet 56 into channel
+[481000] GEN Packet[57]: instr=READ(0b1), datain=0xc6
+[481000] GENERATOR: Putting packet 57 into channel
+[491000] GEN Packet[58]: instr=DEBUG(0b111), datain=0x32
+[491000] GENERATOR: Putting packet 58 into channel
+[501000] GEN Packet[59]: instr=EXECUTE(0b11), datain=0x1a
+[501000] GENERATOR: Putting packet 59 into channel
+[511000] GEN Packet[60]: instr=RESET(0b100), datain=0x52
+[511000] GENERATOR: Putting packet 60 into channel
+[521000] GENERATOR: Generated corner case - rare instruction CONFIG
+[521000] GEN Packet[61]: instr=CONFIG(0b110), datain=0xe
+[521000] GENERATOR: Putting packet 61 into channel
+[531000] GEN Packet[62]: instr=CONFIG(0b110), datain=0x10
+[531000] GENERATOR: Putting packet 62 into channel
+[541000] GENERATOR: Generated corner case - all ones data
+[541000] GEN Packet[63]: instr=WRITE(0b10), datain=0xff
+[541000] GENERATOR: Putting packet 63 into channel
+[551000] GENERATOR: Generated corner case - sequential pattern
+[551000] GEN Packet[64]: instr=STATUS(0b101), datain=0x1
+[551000] GENERATOR: Putting packet 64 into channel
+[561000] GEN Packet[65]: instr=STATUS(0b101), datain=0xf3
+[561000] GENERATOR: Putting packet 65 into channel
+[571000] GEN Packet[66]: instr=NOP(0b0), datain=0x10
+[571000] GENERATOR: Putting packet 66 into channel
+[581000] GEN Packet[67]: instr=STATUS(0b101), datain=0x1e
+[581000] GENERATOR: Putting packet 67 into channel
+[585000] DRV Packet[3]: instr=NOP(0b0), datain=0x0
+[585000] DRIVER: Random delay: 1 cycles
+[591000] GENERATOR: All packets generated (63 total)
+[595000] DRIVER: Applying backpressure for 9 cycles
+[725000] MONITOR: Detected transaction start, instr=100
+DATA_IN_MONITOR:: time=725000 id=        55, outaddr=0x0, data=0xae, a=0, w=0, instr_name=RESET, instr = 4 (100)
+OUT_MONITOR     : time=735000 id=        55, outaddr=0x93, data=0x93, a=1, w=1, instr_name=RESET, instr = 4 (100)
+[745000] MON Packet[55]: instr=RESET(0b100), datain=0xae
+[745000] DRV Packet[4]: instr=RESET(0b100), datain=0xae
+[745000] DRIVER: Random delay: 9 cycles
+[745000] SCOREBOARD: Comparing packets (ID: 3)
+    ERROR: Instruction mismatch! Expected: 0, Actual: 100
+    ERROR: Data input mismatch! Expected: 0x0, Actual: 0xae
+    ERROR: CONA mismatch! Expected: 0, Actual: 1
+    ERROR: CONW mismatch! Expected: 0, Actual: 1
+    FAIL: Transaction verification failed
+[745000] EXPECTED Packet[3]: instr=NOP(0b0), datain=0x0
+          address=0x0, dataout=0x0, oedata=0, cona=0, conw=0, done=0
+[745000] ACTUAL Packet[55]: instr=RESET(0b100), datain=0xae
+          address=0x93, dataout=0x93, oedata=0, cona=1, conw=1, done=0
+    Scoreboard summary: 3 total, 0 passed, 3 failed

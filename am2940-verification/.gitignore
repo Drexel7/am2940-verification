@@ -1,0 +1,17 @@
+# Vivado generated files
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+*.gen/
+*.jou
+*.log
+*.str
+
+# Simulation output
+xsim.dir/
+*.wdb
+*.pb
+*.vcd
